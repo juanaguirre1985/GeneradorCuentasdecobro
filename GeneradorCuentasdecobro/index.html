@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="description" content="Generador de tickets de parqueadero en formato PDF">
+    <title>Generador de Tickets de Parqueadero</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Formulario -->
+        <div class="form-section">
+            <h1>Generador de Tickets</h1>
+            <form id="formTicket">
+                <div class="form-group">
+                    <label for="parqueadero">Parqueadero:</label>
+                    <input type="text" id="parqueadero" placeholder="Nombre del parqueadero">
+                </div>
+
+                <div class="form-group">
+                    <label for="ciudad">Ciudad:</label>
+                    <input type="text" id="ciudad" value="Bogotá D.C.">
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion">Dirección:</label>
+                    <input type="text" id="direccion" placeholder="Dirección del parqueadero">
+                </div>
+
+                <div class="form-group">
+                    <label for="conductor">Nombre del Conductor:</label>
+                    <input type="text" id="conductor" value="Juan Aguirre">
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo de Vehículo:</label>
+                    <select id="tipo">
+                        <option value="MOTO">MOTO</option>
+                        <option value="AUTOMÓVIL">AUTOMÓVIL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="placa">Placa:</label>
+                    <input type="text" id="placa" value="IMN83F">
+                </div>
+
+                <div class="form-group">
+                    <label for="cupo">Cupo:</label>
+                    <input type="text" id="cupo" placeholder="Número de cupo">
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaEntrada">Fecha y Hora de Entrada:</label>
+                    <input type="datetime-local" id="fechaEntrada">
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaSalida">Fecha y Hora de Salida:</label>
+                    <input type="datetime-local" id="fechaSalida">
+                </div>
+
+                <div class="form-group">
+                    <label for="valorMinuto">Valor por Minuto ($):</label>
+                    <input type="number" id="valorMinuto" placeholder="0" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="recibido">Recibido ($):</label>
+                    <input type="number" id="recibido" placeholder="0" min="0">
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="btnGenerar" class="btn btn-primary">Generar Ticket</button>
+                    <button type="button" id="btnDescargar" class="btn btn-success">Guardar PDF</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Vista previa del ticket -->
+        <div class="ticket-section">
+            <h2>Vista Previa del Ticket</h2>
+            <div id="ticket">
+                <div class="ticket-header">
+                    <h3 id="t_parqueadero">PARQUEADERO</h3>
+                    <p id="t_ciudad">Bogotá D.C.</p>
+                    <p id="t_direccion"></p>
+                </div>
+
+                <div class="ticket-divider">================================</div>
+
+                <div class="ticket-info">
+                    <p><strong>Conductor:</strong> <span id="t_conductor">Juan Aguirre</span></p>
+                    <p><strong>Tipo:</strong> <span id="t_tipo">MOTO</span></p>
+                    <p><strong>Placa:</strong> <span id="t_placa">IMN83F</span></p>
+                    <p><strong>Cupo:</strong> <span id="t_cupo">-</span></p>
+                </div>
+
+                <div class="ticket-divider">================================</div>
+
+                <div class="ticket-times">
+                    <p><strong>Entrada:</strong> <span id="t_entrada">--/--/---- --:--</span></p>
+                    <p><strong>Salida:</strong> <span id="t_salida">--/--/---- --:--</span></p>
+                    <p><strong>Tiempo:</strong> <span id="t_tiempo">0h 0min</span></p>
+                </div>
+
+                <div class="ticket-divider">================================</div>
+
+                <div class="ticket-total">
+                    <p><strong>Minutos:</strong> <span id="t_minutos">0</span></p>
+                    <p><strong>Valor/min:</strong> $<span id="t_valorMinuto">0</span></p>
+                    <p class="total-line"><strong>SUBTOTAL:</strong> $<span id="t_subtotal">0</span></p>
+                    <p><strong>IVA (19%):</strong> $<span id="t_iva">0</span></p>
+                    <p class="total-line total-final"><strong>TOTAL:</strong> $<span id="t_total">0</span></p>
+                    <p><strong>Recibido:</strong> $<span id="t_recibido">0</span></p>
+                    <p class="total-line"><strong>CAMBIO:</strong> $<span id="t_cambio">0</span></p>
+                </div>
+
+                <div class="ticket-divider">================================</div>
+
+                <div class="ticket-footer">
+                    <p><strong>Ticket #:</strong> <span id="t_numero">000000</span></p>
+                    <p>¡Gracias por su visita!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
